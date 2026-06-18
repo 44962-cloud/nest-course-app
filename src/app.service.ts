@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
+
   static getname() {
     throw new Error('Method not implemented.');
   }
@@ -20,7 +21,8 @@ export class AppService {
     return{
       name:'Boss',
       surname:'Padpol',
-      age:30
+      age:30,
+      version : process.env.API_VERSION
     }
   }
 }
