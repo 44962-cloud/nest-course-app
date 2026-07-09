@@ -32,14 +32,26 @@ export class CustomerController {
       }
     });
   }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCustomerDto: updateCustomerDto) {
-    //return this.customerService.update(+id, updateCustomerDto);
+  @Get('byEmail/:email')
+  async findbyEmail(@Param('email') email: string): Promise<Customer | null> {
+    return this.prismaService.customer.findUnique({
+      where:{
+        email: (email)
+      }
+    })
   }
-
+  
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updatebody: updateCustomerDto) {
+    return this.prismaService.customer.update({
+      where: { id: Number(id)},
+      data: updatebody
+    });
+  }
+  
+/*
   @Delete(':id')
   remove(@Param('id') id: string) {
-    //return this.customerService.remove(+id);
-  }
+    return this.customerService.remove(+id);
+  }*/
 }
