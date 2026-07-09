@@ -7,9 +7,10 @@ import { UtilityModule } from './shared/utility/utility.module';
 import { GlobalHelperModule } from './shared/global-helper/global-helper.module';
 import { CustomerModule } from './customer/customer.module';
 import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-  imports: [ConfigModule.forRoot(),ProductModule, UtilityModule, GlobalHelperModule, CustomerModule],
+  imports: [ConfigModule.forRoot(),ProductModule, UtilityModule, GlobalHelperModule, CustomerModule, AuthModule],
   controllers: [AppController],
   providers: [AppService , PrismaService],
 })

@@ -48,6 +48,12 @@ export class CustomerController {
       data: updatebody
     });
   }
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.prismaService.customer.delete({
+      where: {id:Number(id)}
+    });
+  }
   
 /*
   @Delete(':id')
