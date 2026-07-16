@@ -1,5 +1,5 @@
 
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode,Request,UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { PrismaService } from '../prisma.service';
 import {hash,genSalt} from 'bcrypt';
@@ -8,7 +8,7 @@ import { SignInDto } from './dto/signin.dto';
 import { User } from '../generated/prisma/client'; 
 import { createUserDto } from '../generated/nestjs-dto/user/dto/create-user.dto';
 import { updateUserDto } from '../generated/nestjs-dto/user/dto/update-user.dto';
-
+import { JwtAuthGuard } from './jwt-auth.guard';
 import { from } from 'rxjs';
 //import { UpdateCustomerDto } from './dto/update-customer.dto';
 //import { Customer } from './entities/customer.entity';
@@ -29,10 +29,15 @@ import { from } from 'rxjs';
   @Post('signin')
   @HttpCode(200)
   async login(@Body() signInData: SignInDto) {
-  return await this.authService.s(signInData);
+  return await this.authService.signIn(signInData);
+  }
+  @UseGuards(JwtAuthGuard)
+  @Get('profile')
+  async getProfile(@Request() req: any) {
+  return await this.authService.getProfile(req.user.username);
   }
   }
-@Controller('auth')
+/*@Controller('auth')
 export class authController {
   constructor(private readonly prismaService: PrismaService) {}
 
@@ -48,6 +53,7 @@ export class authController {
       }
     });
 }}
+
 /*@Get()
 async findAll(): Promise<User[]>{
     return this.prismaService.user.findMany({});
