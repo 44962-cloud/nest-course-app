@@ -1,26 +1,51 @@
-import { Controller,Get} from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseIntPipe,
+  UseGuards,
+} from '@nestjs/common';
 import { ProductService } from './product.service';
-import { UtilityService } from '../shared/utility/utility.service';
-import { GlobalHelperService} from '../shared/global-helper/global-helper.service';
+import { CreateProductDto } from './dto/create-product.dto';
+import { UpdateProductDto } from './dto/update-product.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard'; // ปรับ path ตามโปรเจกต์ของคุณ
+
 @Controller('product')
 export class ProductController {
-  constructor( private readonly productService: ProductService, 
-   private readonly utilityService: UtilityService, private readonly globalHelperService:GlobalHelperService) {}
-  @Get('/global')
-   getGlobal(): string{
-    return this.globalHelperService.globalFunc();
+  constructor(private readonly productService: ProductService) {}
+
+  @Get()
+  findAll() {
+    return this.productService.findAll();
   }
 
-@Get('/shared')
-getShared(): string {
- return this.utilityService.sharedFunc();
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.productService.findOne(id);
   }
-  @Get()
-  getProduct(): string {
-    return this.productService.productFunc();
+
+  @UseGuards(JwtAuthGuard)
+  @Post()
+  create(@Body() createProductDto: CreateProductDto) {
+    return this.productService.create(createProductDto);
   }
-  @Get('/func2')
-  getProduct2(): string {
-    return this.productService.productFunc2();
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateProductDto: UpdateProductDto,
+  ) {
+    return this.productService.update(id, updateProductDto);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.productService.remove(id);
   }
 }
